@@ -23,7 +23,7 @@ repos:
         types: [file]
 
   - repo: https://github.com/commitizen-tools/commitizen
-    rev: 0c47f153e36705819b4d819508fa913d979c1ccc  # frozen: v4.19.3
+    rev: fb3d172721d67324b2b85cce07abe9caa3cea492  # frozen: v4.20.1
     hooks:
       - id: commitizen
 
