@@ -1,12 +1,12 @@
 ---
 xnoto:
-  cmd: "ghorg clone xnoto --clone-type=user --branch=main --protect-local=false --prune=false"
+  cmd: "ghorg clone xnoto --clone-type=user --branch=main --protect-local=false --prune=true"
   description: "Synchronize personal xnoto repositories"
 
 makeitworkcloud:
-  cmd: "ghorg clone makeitworkcloud --branch=main --protect-local=false --prune=false"
+  cmd: "ghorg clone makeitworkcloud --branch=main --protect-local=false --prune=true"
   description: "Synchronize Make IT Work Cloud repositories"
 
 hatch1fy:
-  cmd: "ghorg clone hatch1fy --branch=main --protect-local=false --prune=false"
+  cmd: "ghorg clone hatch1fy --branch=main --protect-local=false --prune=true"
   description: "Synchronize Hatch repositories"
