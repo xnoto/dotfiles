@@ -56,6 +56,54 @@ bindings use X11-native `maim`: `Print` selects an area, `Shift+Print` captures
 the desktop, and `Ctrl+Print` copies an area to the clipboard. CopyQ starts with
 i3 and provides clipboard history through its clickable system tray icon.
 
+## Container CPU budgets
+
+The target is **two CPUs per runtime**, shared by its containers, not two
+per container. With one VM or slice per runtime, the two budgets add up
+to four CPUs. Each additional VM has its own budget. Explicit cgroup
+parent overrides can bypass a slice. Applying dotfiles does not restart
+services, resize VMs or change system files.
+
+### macOS
+
+- Podman: the [containers.conf](https://www.mankier.com/5/containers.conf)
+  drop-in defaults new machines to two vCPUs. Check existing machines with
+  `podman machine inspect`; resizing depends on the VM provider.
+- Docker Desktop: set **Settings → Resources → Advanced → CPU limit** to
+  **2** and apply when ready. Desktop owns its settings file.
+
+### Fedora
+
+Use systemd with cgroup v2 and the CPU controller enabled. A slice quota of
+`200%` gives its descendants two CPUs worth of time, not CPU pinning.
+
+- Rootless Podman: check the parent of a running container's libpod scope
+  in the user manager. If it is `user.slice` and **only Podman workloads**
+  use that slice, set `podmanUserSliceQuota = true` in the existing
+  `[data]` section of the local chezmoi TOML configuration (create the
+  section if absent). This opts in to a user-manager drop-in on the next
+  apply. The quota covers **everything** in that slice, including future
+  non-Podman workloads. Leave it off for a shared slice. Other parents
+  bypass this quota. To undo, remove the installed
+  `~/.config/systemd/user/user.slice.d/90-podman-cpu.conf` as well as the
+  opt-in; ignoring a file does not remove it.
+- Rootful Docker Engine with the systemd driver: an administrator must
+  create `/etc/systemd/system/dockercontainers.slice` with the contents
+  below and merge `"cgroup-parent": "dockercontainers.slice"` into
+  `/etc/docker/daemon.json`. Check for conflicting daemon flags first.
+  Limiting only `docker.service` does not cap container scopes.
+
+  ```ini
+  [Slice]
+  CPUQuota=200%
+  ```
+
+Reload the relevant systemd manager after changes. Schedule any Docker
+daemon restart and container recreation separately. Verify actual scope
+placement and check the parent slice's `cpu.max`: quota divided by period
+should equal 2 (for example, `200000 100000`). Existing containers may
+retain their previous parent.
+
 ## Secrets
 
 Secrets are encrypted with age. The encrypted file `encrypted_secrets.yaml.age` is decrypted at apply time using the platform-specific key path configured in `.chezmoi.toml.tmpl`. `make setup` creates a missing identity atomically with owner-only permissions. Secret-rendering targets use the `private_` attribute. Most shell tokens remain unexported and are injected only into their command wrappers: `ghorg` receives its clone token and `opencode_web` receives its web password. `GITHUB_MCP_TOKEN` is consumed by the mcp-gateway `bin/github` launcher after it sources `~/.shellenv`. The Cloudflare Access client ID and secret are an intentional exception: they are exported so supported agent CLIs can use them. Templates reference secrets via `include "encrypted_secrets.yaml.age" | decrypt`.
