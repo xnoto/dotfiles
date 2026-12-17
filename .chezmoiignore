@@ -36,6 +36,14 @@ Library/**
 .config/tmux/oasis-reset.conf
 {{- end }}
 
+{{- if ne .chezmoi.os "darwin" }}
+.config/containers/containers.conf.d/90-machine-cpu.conf
+{{- end }}
+{{- if not (and (eq .chezmoi.os "linux") (eq (get .chezmoi.osRelease "id") "fedora") (get . "podmanUserSliceQuota")) }}
+.config/systemd/user/user.slice.d
+.config/systemd/user/user.slice.d/**
+{{- end }}
+
 # Always ignore these
 .github
 .github/**
