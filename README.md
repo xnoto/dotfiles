@@ -59,8 +59,10 @@ i3 and provides clipboard history through its clickable system tray icon.
 ## Container CPU budgets
 
 The target is **two CPUs per runtime**, shared by its containers, not two
-per container. Two active runtimes can use four CPUs together. Applying
-dotfiles does not restart services, resize VMs or change system files.
+per container. With one VM or slice per runtime, the two budgets add up
+to four CPUs. Each additional VM has its own budget. Explicit cgroup
+parent overrides can bypass a slice. Applying dotfiles does not restart
+services, resize VMs or change system files.
 
 ### macOS
 
