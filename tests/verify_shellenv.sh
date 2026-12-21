@@ -131,7 +131,9 @@ assert_cf_exported() {
   done
 }
 
+export GRAFANA_TOKEN=fixture-retired ARGOCD_STAGING_TOKEN=fixture-retired
 . "${rendered_shellenv}"
+[ -z "${GRAFANA_TOKEN+x}${ARGOCD_STAGING_TOKEN+x}" ]
 assert_unexported
 assert_cf_exported
 
