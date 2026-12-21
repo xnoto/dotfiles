@@ -160,6 +160,5 @@ unalias claude codex 2>/dev/null || true
 claude() {
   command claude \
     --mcp-config "${HOME}/.claude/mcp.json" \
-    --strict-mcp-config \
     "$@"
 }
