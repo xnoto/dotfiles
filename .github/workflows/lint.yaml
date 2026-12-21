@@ -10,7 +10,7 @@ permissions:
   contents: read
 
 env:
-  CHEZMOI_VERSION: 2.75.0
+  CHEZMOI_VERSION: 2.74.2
   PRE_COMMIT_VERSION: 4.7.0
   SHELLCHECK_PY_VERSION: 0.12.0.1
 
@@ -37,15 +37,15 @@ jobs:
           case "$(uname -s)-$(uname -m)" in
             Linux-x86_64)
               asset="chezmoi_${CHEZMOI_VERSION}_linux_amd64.tar.gz"
-              checksum="b98d9f3b398399417924a8f999b36a3bad6f970d0758897f7299abf437e18f84"
+              checksum="5f2024119a1860f18f2243b892dd43a79f0fefe2ebef9786ee143f4d5fd69ccb"
               ;;
             Darwin-x86_64)
               asset="chezmoi_${CHEZMOI_VERSION}_darwin_amd64.tar.gz"
-              checksum="a18794438c8ab013783aeaab29fe88469829afbb87ac8ce83afd4bd53cfa37f1"
+              checksum="26c75a1519bde46306a0d4232dcba3223c76683c0162b70438fc2775702dda05"
               ;;
             Darwin-arm64)
               asset="chezmoi_${CHEZMOI_VERSION}_darwin_arm64.tar.gz"
-              checksum="685845cb4018e9c99c6ab3aa8d14bef095f2d3eef74daf18bf88001bd69de013"
+              checksum="fa14debabd557a9bb88a35c2950be6f5a8adf12e1c8cc26a9e0ee62fe0bdef2b"
               ;;
             *)
               echo "Unsupported runner architecture: $(uname -s)-$(uname -m)" >&2
