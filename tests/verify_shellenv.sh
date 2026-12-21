@@ -89,7 +89,16 @@ case "${5:-}" in
 esac
 STUB
 
-chmod +x "${stub_dir}/gh" "${stub_dir}/ghorg" "${stub_dir}/opencode" "${stub_dir}/curl"
+cat > "${stub_dir}/claude" <<'STUB'
+#!/bin/sh
+set -eu
+[ "$#" -eq 3 ]
+[ "$1" = "--mcp-config" ]
+[ "$2" = "${HOME}/.claude/mcp.json" ]
+[ "$3" = "--version" ]
+STUB
+
+chmod +x "${stub_dir}/gh" "${stub_dir}/ghorg" "${stub_dir}/opencode" "${stub_dir}/curl" "${stub_dir}/claude"
 
 case "${interpreter}" in
   sh) mode=posix ;;
@@ -153,6 +162,7 @@ command -v opencode_list >/dev/null 2>&1 || {
 gh --version
 ghorg version
 opencode_web --version
+claude --version
 list_output="$(opencode_list)"
 case "${list_output}" in
   *ses_new*) ;;

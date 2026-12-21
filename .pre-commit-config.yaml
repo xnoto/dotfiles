@@ -15,7 +15,7 @@ repos:
         args: ['--baseline', '.secrets.baseline']
 
   - repo: https://github.com/shellcheck-py/shellcheck-py
-    rev: a6564f5d57444e123433a5c9af733e3975c77229  # frozen: v0.11.0.1-1
+    rev: 8dc88d495a00d8777322d609d3bbeb32fe16bfda  # frozen: v0.12.0.1
     hooks:
       - id: shellcheck
         files: ^(configure|dot_bashrc|dot_bash_profile|dot_bashrc\.d/|dot_local/bin/|tests/verify_shellenv\.sh)$
@@ -23,7 +23,7 @@ repos:
         types: [file]
 
   - repo: https://github.com/commitizen-tools/commitizen
-    rev: 0c47f153e36705819b4d819508fa913d979c1ccc  # frozen: v4.19.3
+    rev: fc55fd2598ff1648a148065f06a7bb91126ee546  # frozen: v4.20.6
     hooks:
       - id: commitizen
 
